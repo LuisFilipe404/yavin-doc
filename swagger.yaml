@@ -1,0 +1,51 @@
+
+openapi: 3.0.3
+info:
+  title: API Parceiros
+  version: 1.0.0
+  description: API para consulta de clientes parceiros pelo CPF.
+servers:
+  - url: https://yavin.com.br:5000
+paths:
+  /parceiros/clientes/{CPF}:
+    get:
+      summary: Consultar cliente parceiro
+      description: Retorna dados do cliente parceiro a partir do CPF.
+      parameters:
+        - name: CPF
+          in: path
+          required: true
+          description: CPF do cliente (apenas números)
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          required: true
+          description: Token de autorização Bearer.
+          schema:
+            type: string
+            example: Bearer eyJhbGciOi...
+      responses:
+        '200':
+          description: Consulta realizada com sucesso
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  cpf:
+                    type: string
+                    example: "01219800490"
+                  nome:
+                    type: string
+                    example: "ARTUR MARCELINO CAMPOS BEZERRA"
+                  data_nascimento:
+                    type: string
+                    example: "14-10-1982"
+                  situacao:
+                    type: string
+                    example: "ativo"
+        '401':
+          description: Não autorizado - token inválido ou ausente
+        '404':
+          description: Cliente não encontrado
